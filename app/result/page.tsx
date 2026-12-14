@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
+import { Ear, Eye, Hand, Lightbulb, RotateCcw, type LucideIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -22,6 +23,12 @@ const STYLE_LABEL: Record<Style, string> = {
   visual: "Visual",
   auditori: "Auditori",
   kinestetik: "Kinestetik",
+}
+
+const STYLE_ICON: Record<Style, LucideIcon> = {
+  visual: Eye,
+  auditori: Ear,
+  kinestetik: Hand,
 }
 
 interface ResultPayload {
@@ -98,30 +105,43 @@ export default function ResultPage() {
           <CardDescription>Halo, {result.nama}!</CardDescription>
           <CardTitle className="text-2xl md:text-3xl">
             Gaya belajar dominanmu:{" "}
-            <span className="text-primary">{STYLE_LABEL[result.hasil]}</span>
+            <span className="inline-flex items-center gap-2 text-primary">
+              {(() => {
+                const Icon = STYLE_ICON[result.hasil]
+                return <Icon aria-hidden="true" className="size-7 md:size-8" />
+              })()}
+              {STYLE_LABEL[result.hasil]}
+            </span>
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
           <div>
             <h2 className="text-lg font-semibold">Skor kamu</h2>
             <dl className="mt-3 grid grid-cols-3 gap-3 text-center">
-              {(["visual", "auditori", "kinestetik"] as const).map((style) => (
-                <div key={style} className="rounded-lg border p-3">
-                  <dt className="text-xs text-muted-foreground">
-                    {STYLE_LABEL[style]}
-                  </dt>
-                  <dd className="mt-1 text-2xl font-bold">
-                    {result.skor[style]}
-                  </dd>
-                </div>
-              ))}
+              {(["visual", "auditori", "kinestetik"] as const).map((style) => {
+                const Icon = STYLE_ICON[style]
+                return (
+                  <div key={style} className="rounded-lg border p-3">
+                    <dt className="flex flex-col items-center gap-1 text-xs text-muted-foreground">
+                      <Icon aria-hidden="true" className="size-4" />
+                      {STYLE_LABEL[style]}
+                    </dt>
+                    <dd className="mt-1 text-2xl font-bold">
+                      {result.skor[style]}
+                    </dd>
+                  </div>
+                )
+              })}
             </dl>
           </div>
 
           <Separator />
 
           <div>
-            <h2 className="text-lg font-semibold">Tips belajar untukmu</h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold">
+              <Lightbulb aria-hidden="true" className="size-5 text-primary" />
+              Tips belajar untukmu
+            </h2>
             <ul className="mt-3 flex flex-col gap-3">
               {tips.map((tip) => (
                 <li
@@ -153,6 +173,7 @@ export default function ResultPage() {
             onClick={handleUlangi}
             className="min-h-11 w-full sm:w-auto"
           >
+            <RotateCcw aria-hidden="true" />
             Ulangi Kuis
           </Button>
         </CardContent>
