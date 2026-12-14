@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import {
   ArrowRight,
@@ -103,30 +104,45 @@ export default function Page() {
     <div className="flex min-h-svh flex-col">
       <main className="flex-1">
         {/* Headline */}
-        <section className="mx-auto w-full max-w-6xl px-4 py-16 text-center md:py-24">
-          <Reveal>
-            <Badge variant="secondary" className="mb-4">
-              Kuis Gaya Belajar Gratis
-            </Badge>
-          </Reveal>
-          <Reveal delay={100}>
-            <h1 className="mx-auto max-w-3xl text-balance text-4xl font-bold tracking-tight md:text-6xl">
-              Temukan Gaya Belajarmu, Belajar Jadi Lebih Mudah
-            </h1>
-          </Reveal>
+        <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
+          <div className="text-center md:text-left">
+            <Reveal>
+              <Badge variant="secondary" className="mb-4">
+                Kuis Gaya Belajar Gratis
+              </Badge>
+            </Reveal>
+            <Reveal delay={100}>
+              <h1 className="text-balance text-4xl font-bold tracking-tight md:text-6xl">
+                Temukan Gaya Belajarmu, Belajar Jadi Lebih Mudah
+              </h1>
+            </Reveal>
+            <Reveal delay={200}>
+              <p className="mt-4 max-w-xl text-balance text-muted-foreground md:max-w-none">
+                Kuis singkat 8 soal untuk mengenali apakah kamu tipe visual,
+                auditori, atau kinestetik — plus tips belajar yang cocok
+                untukmu.
+              </p>
+            </Reveal>
+            <Reveal delay={300}>
+              <div className="mt-8 flex items-center justify-center md:justify-start">
+                <Button size="lg" className="min-h-11 w-full sm:w-auto" asChild>
+                  <Link href="/quiz">
+                    Mulai Kuis <ArrowRight aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
+            </Reveal>
+          </div>
           <Reveal delay={200}>
-            <p className="mx-auto mt-4 max-w-2xl text-balance text-muted-foreground">
-              Kuis singkat 8 soal untuk mengenali apakah kamu tipe visual,
-              auditori, atau kinestetik — plus tips belajar yang cocok untukmu.
-            </p>
-          </Reveal>
-          <Reveal delay={300}>
-            <div className="mt-8 flex items-center justify-center">
-              <Button size="lg" className="min-h-11 w-full sm:w-auto" asChild>
-                <Link href="/quiz">
-                  Mulai Kuis <ArrowRight aria-hidden="true" />
-                </Link>
-              </Button>
+            <div className="mx-auto w-full max-w-sm rounded-2xl border bg-card p-6 shadow-sm md:max-w-md">
+              <Image
+                src="/undraw_illustrations.svg"
+                alt=""
+                width={960}
+                height={888}
+                priority
+                className="h-auto w-full"
+              />
             </div>
           </Reveal>
         </section>

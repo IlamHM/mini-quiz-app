@@ -79,6 +79,22 @@ Section "Seperti Apa Soalnya?" ditempatkan setelah Cara Kerja dan sebelum CTA ak
 - Motion konsisten: `Reveal` stagger 100ms, `hover:shadow-md` pada card; semua nonaktif saat `prefers-reduced-motion`.
 - CTA "Coba Sekarang" di bawah pratinjau mengarah ke `/quiz`.
 
+## 3.5 Ilustrasi
+
+Aset ilustrasi di `public/`: `undraw_illustrations.svg` (13KB, undraw.co — dua orang belajar/mengisi dokumen, aksen ungu `#6C63FF` yang senada dengan `--primary` violet).
+
+| Aset | Penempatan | Alasan |
+| --- | --- | --- |
+| `undraw_illustrations.svg` | Hero (`/`), kolom kanan di desktop, di bawah teks+CTA di mobile | Mengisi area hero yang sebelumnya kosong; temanya (belajar bareng, dokumen/checklist) selaras dengan janji produk "kenali gaya belajar lewat 8 soal". |
+
+Keputusan implementasi:
+
+- Satu aset saja tersedia, jadi hanya dipakai di hero — tidak dipaksakan ke section lain agar tetap bermakna.
+- **Backdrop container**: ilustrasi punya elemen gelap (`#090814`/`#2F2E41`) dan kertas putih; diberi container `rounded-2xl border bg-card shadow-sm` supaya tetap terbaca di tema light maupun dark tanpa mengubah aset.
+- `next/image` dengan `width/height` 960×888 (rasio asli) — tidak ada layout shift; `priority` karena di atas fold. Ukuran dibatasi `max-w-sm` (mobile) / `md:max-w-md` agar tidak mendorong CTA terlalu jauh ke bawah di layar kecil.
+- Dekoratif → `alt=""` (konten visual mengulang makna headline; deskripsi ilustrasi tidak menambah informasi untuk screen reader).
+- Reveal konsisten: kolom ilustrasi pakai `delay={200}`, selaras dengan stagger hero.
+
 ## 4. Copy
 
 Seluruh copy berbahasa Indonesia, nada santai tapi jelas, ditujukan ke siswa SMA dan mahasiswa. Hindari jargon teknis; istilah gaya belajar ditulis konsisten: visual, auditori, kinestetik.
