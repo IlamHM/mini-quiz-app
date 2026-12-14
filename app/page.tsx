@@ -136,7 +136,7 @@ export default function Page() {
           <Reveal delay={200}>
             <div className="mx-auto w-full max-w-sm rounded-2xl border bg-card p-6 shadow-sm md:max-w-md">
               <Image
-                src="/undraw_illustrations.svg"
+                src="/images/undraw_illustrations.svg"
                 alt=""
                 width={960}
                 height={888}
