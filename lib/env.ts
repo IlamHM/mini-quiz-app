@@ -84,10 +84,28 @@ export function parseEnv<S extends z.ZodType>(
 
 let cachedPublic: PublicEnv | undefined;
 
-/** Validated `NEXT_PUBLIC_FIREBASE_*` config (client-safe). */
+/**
+ * Validated `NEXT_PUBLIC_FIREBASE_*` config (client-safe).
+ *
+ * QA-BP-01: the source object is built from DIRECT `process.env.NEXT_PUBLIC_*`
+ * member accesses — Next/Turbopack statically inlines only these in browser
+ * bundles. Passing whole-object `process.env` would resolve to the browser
+ * process polyfill (env = {}) and Zod would fail with `undefined` for every
+ * key, regardless of `.env.local`. Server-side behavior is unchanged:
+ * `getServerEnv()` still validates `process.env` as a whole (Node only).
+ */
 export function getPublicEnv(): PublicEnv {
   if (!cachedPublic) {
-    cachedPublic = parseEnv(publicEnvSchema, "Firebase client (public)");
+    cachedPublic = parseEnv(publicEnvSchema, "Firebase client (public)", {
+      NEXT_PUBLIC_FIREBASE_API_KEY: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+      NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+      NEXT_PUBLIC_FIREBASE_PROJECT_ID: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+      NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET:
+        process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+      NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID:
+        process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+      NEXT_PUBLIC_FIREBASE_APP_ID: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+    });
   }
   return cachedPublic;
 }
