@@ -124,7 +124,7 @@ export default function QuizPage() {
 
   if (step === "identity" || step === "submitting") {
     return (
-      <main className="mx-auto flex min-h-svh w-full max-w-2xl flex-col justify-center px-4 py-10">
+      <main className="animate-fade-up mx-auto flex min-h-svh w-full max-w-2xl flex-col justify-center px-4 py-10">
         <Card>
           <CardHeader>
             <CardTitle className="text-2xl">Satu langkah lagi</CardTitle>
@@ -206,7 +206,7 @@ export default function QuizPage() {
   const answeredCount = Object.keys(answers).length
 
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-2xl flex-col px-4 py-10">
+    <main className="animate-fade-up mx-auto flex min-h-svh w-full max-w-2xl flex-col px-4 py-10">
       <header className="mb-8">
         <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
           Kuis Gaya Belajar
@@ -263,7 +263,7 @@ export default function QuizPage() {
                   <Label
                     key={option.id}
                     htmlFor={option.id}
-                    className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border p-3 font-normal transition-colors hover:bg-muted/50 has-checked:border-primary has-checked:bg-primary/5"
+                    className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border p-3 font-normal transition-colors hover:bg-muted/50 has-checked:border-primary has-checked:bg-primary/10"
                   >
                     <RadioGroupItem value={option.id} id={option.id} />
                     <span className="text-sm leading-snug">{option.label}</span>

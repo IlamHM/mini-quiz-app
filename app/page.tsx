@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
+import { Reveal } from "@/components/reveal"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -61,47 +62,60 @@ export default function Page() {
       <main className="flex-1">
         {/* Headline */}
         <section className="mx-auto w-full max-w-6xl px-4 py-16 text-center md:py-24">
-          <Badge variant="secondary" className="mb-4">
-            Kuis Gaya Belajar Gratis
-          </Badge>
-          <h1 className="mx-auto max-w-3xl text-balance text-4xl font-bold tracking-tight md:text-6xl">
-            Temukan Gaya Belajarmu, Belajar Jadi Lebih Mudah
-          </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-balance text-muted-foreground">
-            Kuis singkat 8 soal untuk mengenali apakah kamu tipe visual,
-            auditori, atau kinestetik — plus tips belajar yang cocok untukmu.
-          </p>
-          <div className="mt-8 flex items-center justify-center">
-            <Button size="lg" className="min-h-11 w-full sm:w-auto" asChild>
-              <Link href="/quiz">
-                Mulai Kuis <ArrowRight />
-              </Link>
-            </Button>
-          </div>
+          <Reveal>
+            <Badge variant="secondary" className="mb-4">
+              Kuis Gaya Belajar Gratis
+            </Badge>
+          </Reveal>
+          <Reveal delay={100}>
+            <h1 className="mx-auto max-w-3xl text-balance text-4xl font-bold tracking-tight md:text-6xl">
+              Temukan Gaya Belajarmu, Belajar Jadi Lebih Mudah
+            </h1>
+          </Reveal>
+          <Reveal delay={200}>
+            <p className="mx-auto mt-4 max-w-2xl text-balance text-muted-foreground">
+              Kuis singkat 8 soal untuk mengenali apakah kamu tipe visual,
+              auditori, atau kinestetik — plus tips belajar yang cocok untukmu.
+            </p>
+          </Reveal>
+          <Reveal delay={300}>
+            <div className="mt-8 flex items-center justify-center">
+              <Button size="lg" className="min-h-11 w-full sm:w-auto" asChild>
+                <Link href="/quiz">
+                  Mulai Kuis <ArrowRight />
+                </Link>
+              </Button>
+            </div>
+          </Reveal>
         </section>
 
         <Separator />
 
         {/* Problem */}
         <section className="mx-auto w-full max-w-6xl px-4 py-16">
-          <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
-            Kenapa Belajar Terasa Sulit?
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
-            Sering kali bukan karena kamu kurang pintar — tapi karena cara
-            belajarmu belum cocok dengan gaya belajarmu.
-          </p>
+          <Reveal>
+            <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
+              Kenapa Belajar Terasa Sulit?
+            </h2>
+          </Reveal>
+          <Reveal delay={100}>
+            <p className="mx-auto mt-4 max-w-2xl text-center text-muted-foreground">
+              Sering kali bukan karena kamu kurang pintar — tapi karena cara
+              belajarmu belum cocok dengan gaya belajarmu.
+            </p>
+          </Reveal>
           <ul className="mx-auto mt-8 flex max-w-2xl flex-col gap-3">
-            {problems.map((problem) => (
-              <li
-                key={problem}
-                className="flex items-start gap-3 rounded-lg border bg-muted/40 p-4"
-              >
-                <span
-                  aria-hidden="true"
-                  className="mt-1.5 size-2 shrink-0 rounded-full bg-primary"
-                />
-                <span>{problem}</span>
+            {problems.map((problem, index) => (
+              <li key={problem}>
+                <Reveal delay={index * 80}>
+                  <div className="flex items-start gap-3 rounded-lg border bg-muted/40 p-4">
+                    <span
+                      aria-hidden="true"
+                      className="mt-1.5 size-2 shrink-0 rounded-full bg-primary"
+                    />
+                    <span>{problem}</span>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -110,21 +124,25 @@ export default function Page() {
         {/* Benefits */}
         <section className="border-t bg-muted/30">
           <div className="mx-auto w-full max-w-6xl px-4 py-16">
-            <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
-              Apa yang Kamu Dapatkan
-            </h2>
+            <Reveal>
+              <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
+                Apa yang Kamu Dapatkan
+              </h2>
+            </Reveal>
             <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {benefits.map((benefit) => (
-                <Card key={benefit.title}>
-                  <CardHeader>
-                    <CardTitle>{benefit.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-muted-foreground">
-                      {benefit.description}
-                    </p>
-                  </CardContent>
-                </Card>
+              {benefits.map((benefit, index) => (
+                <Reveal key={benefit.title} delay={index * 100}>
+                  <Card className="transition-shadow duration-300 hover:shadow-md">
+                    <CardHeader>
+                      <CardTitle>{benefit.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <p className="text-sm text-muted-foreground">
+                        {benefit.description}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -132,24 +150,28 @@ export default function Page() {
 
         {/* How it works */}
         <section className="mx-auto w-full max-w-6xl px-4 py-16">
-          <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
-            Cara Kerjanya
-          </h2>
+          <Reveal>
+            <h2 className="text-center text-2xl font-bold tracking-tight md:text-3xl">
+              Cara Kerjanya
+            </h2>
+          </Reveal>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {steps.map((step) => (
-              <Card key={step.number}>
-                <CardHeader>
-                  <span className="flex size-9 items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground">
-                    {step.number}
-                  </span>
-                  <CardTitle>{step.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">
-                    {step.description}
-                  </p>
-                </CardContent>
-              </Card>
+            {steps.map((step, index) => (
+              <Reveal key={step.number} delay={index * 100}>
+                <Card className="transition-shadow duration-300 hover:shadow-md">
+                  <CardHeader>
+                    <span className="flex size-9 items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground">
+                      {step.number}
+                    </span>
+                    <CardTitle>{step.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-muted-foreground">
+                      {step.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              </Reveal>
             ))}
           </div>
         </section>
@@ -157,17 +179,27 @@ export default function Page() {
         {/* CTA akhir */}
         <section className="border-t bg-muted/30">
           <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-16 text-center md:py-24">
-            <h2 className="max-w-xl text-balance text-2xl font-bold tracking-tight md:text-3xl">
-              Siap Tahu Gaya Belajarmu?
-            </h2>
-            <p className="mt-4 max-w-md text-muted-foreground">
-              Hanya butuh beberapa menit. Gratis, tanpa daftar.
-            </p>
-            <Button size="lg" className="mt-8 min-h-11 w-full sm:w-auto" asChild>
-              <Link href="/quiz">
-                Mulai Kuis <ArrowRight />
-              </Link>
-            </Button>
+            <Reveal>
+              <h2 className="max-w-xl text-balance text-2xl font-bold tracking-tight md:text-3xl">
+                Siap Tahu Gaya Belajarmu?
+              </h2>
+            </Reveal>
+            <Reveal delay={100}>
+              <p className="mt-4 max-w-md text-muted-foreground">
+                Hanya butuh beberapa menit. Gratis, tanpa daftar.
+              </p>
+            </Reveal>
+            <Reveal delay={200}>
+              <Button
+                size="lg"
+                className="mt-8 min-h-11 w-full sm:w-auto"
+                asChild
+              >
+                <Link href="/quiz">
+                  Mulai Kuis <ArrowRight />
+                </Link>
+              </Button>
+            </Reveal>
           </div>
         </section>
       </main>

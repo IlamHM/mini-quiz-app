@@ -28,6 +28,34 @@ Rasional: pengunjung pertama-tama butuh tahu "ini apa" (headline), lalu "kenapa 
 - Ikon Lucide saja; utilitas `cn()` dari `@/lib/utils` untuk kelas kondisional.
 - Font: Instrument Sans (`--font-sans`) + Geist Mono (`--font-mono`) via `next/font/google`.
 
+## 3.1 Palet Warna — "Playful Learning"
+
+Palet playful-energik untuk audiens SMA/mahasiswa: violet sebagai warna utama, coral sebagai aksen hangat, kuning lembut sebagai secondary. Token oklch di `app/globals.css` (nilai hex di bawah aproksimasi untuk referensi).
+
+| Token | Light | Dark | Catatan kontras |
+| --- | --- | --- | --- |
+| `--background` | `#FAF7F1` (krem hangat) | `#231E2E` | — |
+| `--foreground` | `#37304A` | `#F3F0F7` | ~11:1 di light (AAA), ~12:1 di dark |
+| `--primary` | `#6D28D9` (violet) | `#A78BFA` | foreground putih di light ~5,7:1 (AA) |
+| `--primary-foreground` | `#FCFAFF` | `#2A2340` | — |
+| `--secondary` | `#F5E58C` (kuning lembut) | `#322A44` | secondary-foreground gelap ~7:1 di light |
+| `--secondary-foreground` | `#4A3E22` | `#EFE3A8` | — |
+| `--muted` | `#F0EDF5` | `#282234` | — |
+| `--muted-foreground` | `#6B6284` | `#B4ACC4` | ~4,8:1 di light (AA), ~7:1 di dark |
+| `--accent` | `#FBE5DB` (coral pucat) | `#38252E` | — |
+| `--accent-foreground` | `#71341F` | `#EBCDBE` | ~6:1 di light (AA) |
+| `--ring` | `#6D28D9` | `#A78BFA` | fokus terlihat di semua surface |
+| `--chart-1..5` | violet `#6D28D9`, coral `#E2603C`, teal `#3AA8B8`, kuning `#DEC22E`, pink `#D84F8A` | varian terang | hanya untuk chart |
+
+Aturan: teks body selalu `--foreground`/`--muted-foreground` di atas `--background`/`--card`; jangan menaruh teks di atas `--primary` selain `--primary-foreground`.
+
+## 3.2 Motion
+
+- **Smooth scroll**: Lenis (`components/lenis-provider.tsx`), app-wide, durasi 0,9s easing kubik; dilewati saat `prefers-reduced-motion`.
+- **Entrance reveal**: `<Reveal/>` (`components/reveal.tsx`) — IntersectionObserver + transisi opacity/translateY 0,5s, stagger 80–100ms antar-item. Hanya transform & opacity.
+- **Transisi antar-step halaman**: kelas `animate-fade-up` (keyframes `fade-up` 0,4s) pada `<main>` kuis & hasil.
+- Semua animasi nonaktif total saat `prefers-reduced-motion: reduce`.
+
 ## 4. Copy
 
 Seluruh copy berbahasa Indonesia, nada santai tapi jelas, ditujukan ke siswa SMA dan mahasiswa. Hindari jargon teknis; istilah gaya belajar ditulis konsisten: visual, auditori, kinestetik.

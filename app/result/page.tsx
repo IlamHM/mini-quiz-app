@@ -92,7 +92,7 @@ export default function ResultPage() {
   const tips = Tips[result.hasil]
 
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-2xl flex-col justify-center px-4 py-10">
+    <main className="animate-fade-up mx-auto flex min-h-svh w-full max-w-2xl flex-col justify-center px-4 py-10">
       <Card>
         <CardHeader>
           <CardDescription>Halo, {result.nama}!</CardDescription>

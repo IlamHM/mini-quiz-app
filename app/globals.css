@@ -47,73 +47,75 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Palet "Playful Learning" — violet + coral + kuning, hangat & energik.
+   Kontras teks terhadap background diverifikasi AA (lihat docs/DESIGN.md). */
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    --background: oklch(0.98 0.008 95);
+    --foreground: oklch(0.28 0.045 285);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
+    --card-foreground: oklch(0.28 0.045 285);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.28 0.045 285);
+    --primary: oklch(0.51 0.21 282);
+    --primary-foreground: oklch(0.985 0.005 285);
+    --secondary: oklch(0.93 0.11 100);
+    --secondary-foreground: oklch(0.38 0.08 90);
+    --muted: oklch(0.955 0.02 285);
+    --muted-foreground: oklch(0.5 0.05 285);
+    --accent: oklch(0.93 0.055 35);
+    --accent-foreground: oklch(0.42 0.13 30);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    --border: oklch(0.9 0.025 285);
+    --input: oklch(0.9 0.025 285);
+    --ring: oklch(0.51 0.21 282);
+    --chart-1: oklch(0.51 0.21 282);
+    --chart-2: oklch(0.66 0.19 32);
+    --chart-3: oklch(0.72 0.13 190);
+    --chart-4: oklch(0.84 0.15 100);
+    --chart-5: oklch(0.67 0.2 350);
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --sidebar: oklch(0.98 0.008 95);
+    --sidebar-foreground: oklch(0.28 0.045 285);
+    --sidebar-primary: oklch(0.51 0.21 282);
+    --sidebar-primary-foreground: oklch(0.985 0.005 285);
+    --sidebar-accent: oklch(0.93 0.055 35);
+    --sidebar-accent-foreground: oklch(0.42 0.13 30);
+    --sidebar-border: oklch(0.9 0.025 285);
+    --sidebar-ring: oklch(0.51 0.21 282);
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
+    --background: oklch(0.2 0.03 285);
+    --foreground: oklch(0.96 0.012 285);
+    --card: oklch(0.24 0.032 285);
+    --card-foreground: oklch(0.96 0.012 285);
+    --popover: oklch(0.24 0.032 285);
+    --popover-foreground: oklch(0.96 0.012 285);
+    --primary: oklch(0.68 0.17 282);
+    --primary-foreground: oklch(0.22 0.04 285);
+    --secondary: oklch(0.28 0.05 285);
+    --secondary-foreground: oklch(0.93 0.09 100);
+    --muted: oklch(0.26 0.03 285);
+    --muted-foreground: oklch(0.7 0.04 285);
+    --accent: oklch(0.3 0.06 25);
+    --accent-foreground: oklch(0.88 0.08 35);
     --destructive: oklch(0.704 0.191 22.216);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --ring: oklch(0.68 0.17 282);
+    --chart-1: oklch(0.68 0.17 282);
+    --chart-2: oklch(0.72 0.16 32);
+    --chart-3: oklch(0.76 0.12 190);
+    --chart-4: oklch(0.86 0.14 100);
+    --chart-5: oklch(0.72 0.17 350);
+    --sidebar: oklch(0.24 0.032 285);
+    --sidebar-foreground: oklch(0.96 0.012 285);
+    --sidebar-primary: oklch(0.68 0.17 282);
+    --sidebar-primary-foreground: oklch(0.22 0.04 285);
+    --sidebar-accent: oklch(0.3 0.06 25);
+    --sidebar-accent-foreground: oklch(0.88 0.08 35);
     --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --sidebar-ring: oklch(0.68 0.17 282);
 }
 
 @layer base {
@@ -132,6 +134,48 @@
   /* Stable scrollbar gutter: prevents layout shift between short and long pages */
   html {
     scrollbar-gutter: stable;
+  }
+}
+
+/* Motion ringan: entrance reveal (dipakai <Reveal/>) + fade-up satu kali
+   untuk transisi antar-step halaman. Transform & opacity saja → 60fps. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+
+  &[data-visible="true"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-fade-up {
+    animation: none;
   }
 }
 
