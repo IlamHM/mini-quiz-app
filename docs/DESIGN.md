@@ -56,6 +56,29 @@ Aturan: teks body selalu `--foreground`/`--muted-foreground` di atas `--backgrou
 - **Transisi antar-step halaman**: kelas `animate-fade-up` (keyframes `fade-up` 0,4s) pada `<main>` kuis & hasil.
 - Semua animasi nonaktif total saat `prefers-reduced-motion: reduce`.
 
+## 3.3 Ikon (Lucide)
+
+Semua ikon dari `lucide-react` (sudah terpasang, tidak ada dependensi baru). Konsisten stroke default Lucide, dekoratif → `aria-hidden="true"`, warna mengikuti token (teks inherit / `text-primary`).
+
+| Lokasi | Ikon |
+| --- | --- |
+| Landing · Masalah | `BookOpen` (sulit mengingat), `Users` (kelompok tak cocok), `BatteryLow` (cepat lelah) |
+| Landing · Manfaat | `Eye` (kenali gaya), `Lightbulb` (tips praktis), `Gift` (gratis tanpa daftar) |
+| Landing · Cara kerja | `ListChecks` (jawab 8 soal), `Mail` (nama & email), `Trophy` (hasil + tips) |
+| Landing · Pratinjau kuis | `Sparkles` (catatan "8 soal") |
+| CTA | `ArrowRight` pada tombol ke `/quiz` |
+| Kuis (`/quiz`) | `ClipboardList` (progres soal), `CheckCircle2` (soal terjawab), `Loader2` spin saat submit (nonaktif saat reduced-motion), `ArrowRight` di CTA |
+| Hasil (`/result`) | `Eye`/`Ear`/`Hand` per gaya (visual/auditori/kinestetik) di judul hasil & skor, `Lightbulb` di heading tips, `RotateCcw` di tombol ulangi |
+
+## 3.4 Pratinjau Kuis di Landing
+
+Section "Seperti Apa Soalnya?" ditempatkan setelah Cara Kerja dan sebelum CTA akhir — pengunjung sudah paham nilai & alur, lalu melihat bukti nyata pengalaman kuis sebelum diminta bertindak.
+
+- Konten memakai soal asli: `QUESTIONS[0]` dari `lib/quiz-content.ts` (teks soal + 3 opsi) — tidak ada copy tiruan.
+- Statis (bukan radio interaktif): opsi dirender sebagai list dengan bullet lingkaran dekoratif + hover `bg-muted/50`, meniru gaya jawaban kuis tanpa menjanjikan interaksi di landing.
+- Motion konsisten: `Reveal` stagger 100ms, `hover:shadow-md` pada card; semua nonaktif saat `prefers-reduced-motion`.
+- CTA "Coba Sekarang" di bawah pratinjau mengarah ke `/quiz`.
+
 ## 4. Copy
 
 Seluruh copy berbahasa Indonesia, nada santai tapi jelas, ditujukan ke siswa SMA dan mahasiswa. Hindari jargon teknis; istilah gaya belajar ditulis konsisten: visual, auditori, kinestetik.
