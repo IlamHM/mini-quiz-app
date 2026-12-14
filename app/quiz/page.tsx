@@ -3,6 +3,7 @@
 import * as React from "react"
 import { useRouter } from "next/navigation"
 import { cn } from "cn"
+import { ArrowRight, CheckCircle2, ClipboardList, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -194,7 +195,19 @@ export default function QuizPage() {
                 disabled={step === "submitting"}
                 className="min-h-11 w-full sm:w-auto"
               >
-                {step === "submitting" ? "Memproses…" : "Lihat Hasil"}
+                {step === "submitting" ? (
+                  <>
+                    <Loader2
+                      aria-hidden="true"
+                      className="size-4 animate-spin motion-reduce:animate-none"
+                    />
+                    Memproses…
+                  </>
+                ) : (
+                  <>
+                    Lihat Hasil <ArrowRight aria-hidden="true" />
+                  </>
+                )}
               </Button>
             </form>
           </CardContent>
@@ -211,7 +224,11 @@ export default function QuizPage() {
         <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
           Kuis Gaya Belajar
         </h1>
-        <p className="mt-2 text-muted-foreground" aria-live="polite">
+        <p
+          className="mt-2 flex items-center gap-2 text-muted-foreground"
+          aria-live="polite"
+        >
+          <ClipboardList aria-hidden="true" className="size-4 shrink-0" />
           {answeredCount} dari {QUESTIONS.length} soal terjawab
         </p>
       </header>
@@ -244,6 +261,12 @@ export default function QuizPage() {
               <legend className="px-1 text-base font-medium">
                 <span className="mr-2 text-muted-foreground">{index + 1}.</span>
                 {question.text}
+                {answers[question.id] ? (
+                  <CheckCircle2
+                    aria-hidden="true"
+                    className="ml-2 inline-block size-4 align-[-0.125em] text-primary"
+                  />
+                ) : null}
               </legend>
               <RadioGroup
                 value={
@@ -275,7 +298,7 @@ export default function QuizPage() {
         })}
 
         <Button type="submit" size="lg" className="min-h-11 w-full sm:w-auto">
-          Lanjut
+          Lanjut <ArrowRight aria-hidden="true" />
         </Button>
       </form>
     </main>
