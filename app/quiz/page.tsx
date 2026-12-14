@@ -3,7 +3,7 @@
 import * as React from "react"
 import { useRouter } from "next/navigation"
 import { cn } from "cn"
-import { ArrowRight, CheckCircle2, ClipboardList, Loader2 } from "lucide-react"
+import { ArrowLeft, ArrowRight, ClipboardList, Loader2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -48,6 +48,8 @@ export default function QuizPage() {
     return {}
   })
   const [unanswered, setUnanswered] = React.useState<string[]>([])
+  // Indeks soal aktif untuk navigasi per-soal (step-based).
+  const [currentIndex, setCurrentIndex] = React.useState(0)
   const [nama, setNama] = React.useState("")
   const [email, setEmail] = React.useState("")
   const [namaError, setNamaError] = React.useState("")
@@ -74,6 +76,8 @@ export default function QuizPage() {
     const missing = QUESTIONS.filter((q) => !answers[q.id]).map((q) => q.id)
     if (missing.length > 0) {
       setUnanswered(missing)
+      // Fokuskan ke soal pertama yang belum dijawab.
+      setCurrentIndex(QUESTIONS.findIndex((q) => q.id === missing[0]))
       return
     }
     setUnanswered([])
@@ -217,10 +221,18 @@ export default function QuizPage() {
   }
 
   const answeredCount = Object.keys(answers).length
+  const current = QUESTIONS[currentIndex]
+  const isLast = currentIndex === QUESTIONS.length - 1
+  const isUnanswered = unanswered.includes(current.id)
+
+  function goTo(index: number) {
+    // Lompatan nomor tidak pernah menghapus jawaban yang sudah tersimpan.
+    setCurrentIndex(index)
+  }
 
   return (
-    <main className="animate-fade-up mx-auto flex min-h-svh w-full max-w-2xl flex-col px-4 py-10">
-      <header className="mb-8">
+    <main className="animate-fade-up mx-auto flex min-h-svh w-full max-w-5xl flex-col px-4 py-10">
+      <header className="mb-6">
         <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
           Kuis Gaya Belajar
         </h1>
@@ -233,73 +245,127 @@ export default function QuizPage() {
         </p>
       </header>
 
+      {unanswered.length > 0 ? (
+        <p
+          role="alert"
+          className="mb-6 rounded-lg border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive"
+        >
+          {MSG_BELOM_LENGKAP}
+        </p>
+      ) : null}
+
       <form
         onSubmit={handleSubmitQuiz}
         noValidate
-        className="flex flex-col gap-6"
+        className="flex flex-col gap-6 md:grid md:grid-cols-[auto_1fr] md:items-start md:gap-10"
       >
-        {unanswered.length > 0 ? (
-          <p
-            role="alert"
-            className="rounded-lg border border-destructive/50 bg-destructive/10 p-4 text-sm text-destructive"
-          >
-            {MSG_BELOM_LENGKAP}
-          </p>
-        ) : null}
-
-        {QUESTIONS.map((question, index) => {
-          const isUnanswered = unanswered.includes(question.id)
-          return (
-            <fieldset
-              key={question.id}
-              aria-invalid={isUnanswered ? true : undefined}
-              className={cn(
-                "rounded-lg border p-4",
-                isUnanswered && "border-destructive ring-1 ring-destructive/30"
-              )}
-            >
-              <legend className="px-1 text-base font-medium">
-                <span className="mr-2 text-muted-foreground">{index + 1}.</span>
-                {question.text}
-                {answers[question.id] ? (
-                  <CheckCircle2
-                    aria-hidden="true"
-                    className="ml-2 inline-block size-4 align-[-0.125em] text-primary"
-                  />
-                ) : null}
-              </legend>
-              <RadioGroup
-                value={
-                  question.options.find(
-                    (o) => o.style === answers[question.id]
-                  )?.id ?? ""
-                }
-                onValueChange={(optionId) => {
-                  const option = question.options.find(
-                    (o) => o.id === optionId
-                  )
-                  if (option) handleAnswer(question.id, option.style)
-                }}
-                className="mt-3"
-              >
-                {question.options.map((option) => (
-                  <Label
-                    key={option.id}
-                    htmlFor={option.id}
-                    className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border p-3 font-normal transition-colors hover:bg-muted/50 has-checked:border-primary has-checked:bg-primary/10"
+        <nav
+          aria-label="Navigasi soal"
+          className="md:sticky md:top-24 md:w-44"
+        >
+          <ol className="flex gap-2 overflow-x-auto pb-1 md:grid md:grid-cols-4 md:overflow-visible md:pb-0">
+            {QUESTIONS.map((q, index) => {
+              const answered = Boolean(answers[q.id])
+              const isCurrent = index === currentIndex
+              const markedMissing = unanswered.includes(q.id)
+              return (
+                <li key={q.id} className="shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => goTo(index)}
+                    aria-current={isCurrent ? "step" : undefined}
+                    aria-label={`Soal ${index + 1}${
+                      answered ? ", sudah dijawab" : ", belum dijawab"
+                    }`}
+                    className={cn(
+                      "flex size-11 items-center justify-center rounded-lg border text-sm font-medium transition-colors",
+                      isCurrent
+                        ? "border-primary bg-primary text-primary-foreground"
+                        : answered
+                          ? "border-primary/40 bg-primary/10 text-primary"
+                          : "text-muted-foreground hover:bg-muted/50",
+                      markedMissing && !isCurrent
+                        ? "border-destructive ring-1 ring-destructive/30"
+                        : null
+                    )}
                   >
-                    <RadioGroupItem value={option.id} id={option.id} />
-                    <span className="text-sm leading-snug">{option.label}</span>
-                  </Label>
-                ))}
-              </RadioGroup>
-            </fieldset>
-          )
-        })}
+                    {index + 1}
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+          <p className="mt-3 hidden text-xs text-muted-foreground md:block">
+            Klik nomor untuk berpindah soal. Jawabanmu tersimpan otomatis.
+          </p>
+        </nav>
 
-        <Button type="submit" size="lg" className="min-h-11 w-full sm:w-auto">
-          Lanjut <ArrowRight aria-hidden="true" />
-        </Button>
+        <div className="flex flex-col gap-6">
+          <fieldset
+            key={current.id}
+            aria-invalid={isUnanswered ? true : undefined}
+            className={cn(
+              "rounded-lg border p-4 md:p-6",
+              isUnanswered && "border-destructive ring-1 ring-destructive/30"
+            )}
+          >
+            <legend className="px-1 text-base font-medium md:text-lg">
+              <span className="mr-2 text-muted-foreground">
+                {currentIndex + 1}.
+              </span>
+              {current.text}
+            </legend>
+            <RadioGroup
+              value={
+                current.options.find((o) => o.style === answers[current.id])
+                  ?.id ?? ""
+              }
+              onValueChange={(optionId) => {
+                const option = current.options.find((o) => o.id === optionId)
+                if (option) handleAnswer(current.id, option.style)
+              }}
+              className="mt-3"
+            >
+              {current.options.map((option) => (
+                <Label
+                  key={option.id}
+                  htmlFor={option.id}
+                  className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border p-3 font-normal transition-colors hover:bg-muted/50 has-checked:border-primary has-checked:bg-primary/10"
+                >
+                  <RadioGroupItem value={option.id} id={option.id} />
+                  <span className="text-sm leading-snug">{option.label}</span>
+                </Label>
+              ))}
+            </RadioGroup>
+          </fieldset>
+
+          <div className="flex items-center justify-between gap-3">
+            <Button
+              type="button"
+              variant="outline"
+              size="lg"
+              onClick={() => goTo(currentIndex - 1)}
+              disabled={currentIndex === 0}
+              className="min-h-11"
+            >
+              <ArrowLeft aria-hidden="true" /> Sebelumnya
+            </Button>
+            {isLast ? (
+              <Button type="submit" size="lg" className="min-h-11">
+                Lanjut <ArrowRight aria-hidden="true" />
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                size="lg"
+                onClick={() => goTo(currentIndex + 1)}
+                className="min-h-11"
+              >
+                Berikutnya <ArrowRight aria-hidden="true" />
+              </Button>
+            )}
+          </div>
+        </div>
       </form>
     </main>
   )
