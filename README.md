@@ -2,6 +2,8 @@
 
 Kuis gaya belajar singkat berbahasa Indonesia untuk siswa SMA dan mahasiswa. Jawab 8 pertanyaan, isi nama dan email, lalu langsung lihat gaya belajar dominanmu — **visual**, **auditori**, atau **kinestetik** — lengkap dengan skor per gaya dan tips belajar yang dipersonalisasi.
 
+🔗 **[Demo Langsung](https://mini-quiz-app-nine.vercel.app/)** — versi live berjalan di Vercel dengan Firebase produksi.
+
 ## Tangkapan Layar
 
 | Landing Page | Kuis | Hasil |
@@ -30,7 +32,7 @@ Kuis gaya belajar singkat berbahasa Indonesia untuk siswa SMA dan mahasiswa. Jaw
 
 ## Menjalankan Secara Lokal
 
-Semuanya berjalan lokal — data disimpan di Firebase Emulator, bukan database produksi.
+Semuanya berjalan lokal — data disimpan di Firebase Emulator, bukan database produksi (versi live di atas memakai Firebase produksi).
 
 1. `npm install`
 2. Salin `.env.example` menjadi `.env.local` dan isi variabel client Firebase (untuk dev lokal cukup nilai dummy + host emulator):
