@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono, Instrument_Sans } from "next/font/google"
 
 import "./globals.css"
+import { LenisProvider } from "@/components/lenis-provider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -26,7 +27,9 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
+          <LenisProvider>
+            <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
+          </LenisProvider>
           <Toaster />
         </ThemeProvider>
       </body>
