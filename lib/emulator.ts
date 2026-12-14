@@ -40,14 +40,20 @@ export function parseHostPort(value: string | undefined): EmulatorHostPort | nul
   return { host, port };
 }
 
-/** Validated `FIRESTORE_EMULATOR_HOST`, or null when unset (production). */
+/** Emulator target for Firestore - browser reads the inlined `NEXT_PUBLIC_` var (QA-BP-02), server falls back to `FIRESTORE_EMULATOR_HOST`. Null when neither is set (production). */
 export function getFirestoreEmulatorTarget(): EmulatorHostPort | null {
-  return parseHostPort(process.env.FIRESTORE_EMULATOR_HOST);
+  return parseHostPort(
+    process.env.NEXT_PUBLIC_FIRESTORE_EMULATOR_HOST ??
+      process.env.FIRESTORE_EMULATOR_HOST
+  );
 }
 
-/** Validated `FIREBASE_AUTH_EMULATOR_HOST`, or null when unset (production). */
+/** Emulator target for Auth - browser reads the inlined `NEXT_PUBLIC_` var (QA-BP-02), server falls back to `FIREBASE_AUTH_EMULATOR_HOST`. Null when neither is set (production). */
 export function getAuthEmulatorTarget(): EmulatorHostPort | null {
-  return parseHostPort(process.env.FIREBASE_AUTH_EMULATOR_HOST);
+  return parseHostPort(
+    process.env.NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST ??
+      process.env.FIREBASE_AUTH_EMULATOR_HOST
+  );
 }
 
 /** HMR-safe once-guard keyed by name (dev hot reload / Strict Mode safety). */

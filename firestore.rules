@@ -1,11 +1,11 @@
 rules_version = '2';
 
 // ============================================================================
-// TEMPLATE — extend per project, test with Emulator Suite.
+// TEMPLATE â€” extend per project, test with Emulator Suite.
 // Baseline: default deny. Per-collection rules are added when a project
-// defines its schema (docs/SCHEMA_DATABASE.md §2 checklist, TASK-0021+).
-// Conventions (docs/SCHEMA_DATABASE.md §1a):
-//   - Security Rules are the real authorization layer — never trust the client.
+// defines its schema (docs/SCHEMA_DATABASE.md Â§2 checklist, TASK-0021+).
+// Conventions (docs/SCHEMA_DATABASE.md Â§1a):
+//   - Security Rules are the real authorization layer â€” never trust the client.
 //   - Timestamps: request.time (server-side), never client time.
 //   - Validate field types/shapes in rules AND with Zod at the app boundary.
 // Docs: https://firebase.google.com/docs/firestore/security/rules-structure
@@ -15,7 +15,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ------------------------------------------------------------------
-    // EXAMPLE 1 — authenticated read/write (any signed-in user).
+    // EXAMPLE 1 â€” authenticated read/write (any signed-in user).
     // Uncomment and adapt per collection when a real schema exists:
     //
     // match /items/{itemId} {
@@ -28,7 +28,7 @@ service cloud.firestore {
     // }
 
     // ------------------------------------------------------------------
-    // EXAMPLE 2 — owner-scoped access (users only touch their own doc).
+    // EXAMPLE 2 â€” owner-scoped access (users only touch their own doc).
     //
     // match /users/{userId} {
     //   allow read, update, delete: if request.auth != null
@@ -37,7 +37,14 @@ service cloud.firestore {
     //     && request.auth.uid == userId;
     // }
 
-    // Default deny — everything not matched above is refused.
+    // BelajarPas (SA section 2.2 / BR-6): local Emulator Suite only, no auth
+    // complexity - submissions are write-once (US-A5: retake = new doc).
+    // Emulator-local dev default allow; everything else stays default deny.
+    match /submissions/{docId} {
+      allow read, write: if true;
+    }
+
+    // Default deny â€” everything not matched above is refused.
     match /{document=**} {
       allow read, write: if false;
     }
