@@ -4,7 +4,7 @@
 
 **BelajarPas** adalah kuis gaya belajar berbahasa Indonesia: pengguna menjawab 8 pertanyaan, mengisi nama dan email, lalu melihat hasil gaya belajar dominan — **visual**, **auditori**, atau **kinestetik** — beserta skor per gaya dan tips belajar yang dipersonalisasi.
 
-Proyek ini dibangun sebagai tugas praktik (bagian 3A: aplikasi mini; bagian 3B: landing page). Fokusnya adalah perancangan yang jelas dan pengalaman pengguna yang utuh, bukan produk komersial.
+Proyek ini dibangun untuk perancangan yang jelas dan pengalaman pengguna yang utuh, bukan produk komersial.
 
 ## 2. Target Users
 
