@@ -1,97 +1,40 @@
-# DESIGN.md — Design System & UI Conventions
+# DESIGN — BelajarPas
 
-## 1. shadcn Preset (PINNED — ADR-0001)
+Keputusan desain untuk landing page (`/`) dan konvensi UI proyek.
 
-All UI components come from a **versioned, pinned shadcn preset** so every contributor
-gets an identical design system.
+## 1. Urutan Section Landing Page (3B)
 
-- **Preset ID:** `b27Gdmim`
-- **Base:** Radix primitives (headless, accessible)
-- **Style:** `radix-rhea` (see `components.json`)
-- **Icon library:** Lucide (`@/components/ui/*` uses lucide-react icons)
-- **Pointer-aware components:** enabled (`--pointer` at init)
+Urutan mengikuti alur pengunjung dari pertama membuka halaman sampai menekan tombol ke kuis:
 
-**Rules:**
+1. **Headline** — janji utama dalam satu kalimat: kenali gaya belajarmu dalam 8 soal.
+2. **Masalah** — banyak siswa/mahasiswa belajar dengan cara yang tidak cocok dengan gaya mereka.
+3. **Manfaat** — hasil visual/auditori/kinestetik + tips praktis yang langsung bisa dipakai.
+4. **Cara kerja** — tiga langkah: jawab 8 soal → isi nama & email → lihat hasil + tips.
+5. **CTA** — tombol jelas menuju `/quiz`, diulang di akhir halaman.
 
-- The preset ID MUST stay pinned in `docs/PROJECT_STATE.md` §6 ADR Index. Future sessions must use the same preset.
-- Do NOT run `shadcn add <component>` ad-hoc from a random registry; only use components sourced from the pinned preset unless an ADR approves otherwise.
-- `components.json` MUST stay committed. `.gitignore` MUST NOT exclude it.
+Rasional: pengunjung pertama-tama butuh tahu "ini apa" (headline), lalu "kenapa peduli" (masalah → manfaat), lalu "bagaimana" (cara kerja), baru diminta bertindak (CTA). CTA tidak muncul sebelum nilai produk dipahami.
 
-**Bootstrap command (for reference — already executed in this repo):**
+## 2. Mobile (≤480px)
 
-```bash
-npx shadcn@latest init --preset b27Gdmim --base radix --template next --pointer
-```
+- Layout satu kolom penuh; tidak ada grid multi-kolom di breakpoint kecil.
+- Tidak boleh ada horizontal scroll — semua konten fluid, gambar/teks membungkus.
+- Target sentuh CTA dan kontrol ≥44px tinggi minimum.
+- Padding halaman cukup agar teks tidak menempel di tepi layar.
 
-**Adding a component from the pinned preset:**
+## 3. Design System (shadcn + Tailwind v4)
 
-```bash
-npx shadcn@latest add <component-name>
-```
+- Komponen dari preset shadcn (radix-rhea) yang sudah terpasang di `components/ui/` — jangan menambah komponen di luar preset.
+- Token tema oklch di `app/globals.css`; dukungan dark/light via `next-themes`.
+- Ikon Lucide saja; utilitas `cn()` dari `@/lib/utils` untuk kelas kondisional.
+- Font: Instrument Sans (`--font-sans`) + Geist Mono (`--font-mono`) via `next/font/google`.
 
-This places components in `components/ui/`. Import as:
+## 4. Copy
 
-```tsx
-import { Button } from "@/components/ui/button";
-```
+Seluruh copy berbahasa Indonesia, nada santai tapi jelas, ditujukan ke siswa SMA dan mahasiswa. Hindari jargon teknis; istilah gaya belajar ditulis konsisten: visual, auditori, kinestetik.
 
-## 2. Theme Tokens (`app/globals.css`)
+## 5. Aksesibilitas
 
-Tailwind CSS v4 with CSS variables in **oklch** color space; light (`:root`) and dark (`.dark`) palettes.
-
-| Token group | Purpose |
-|---|---|
-| `--background` / `--foreground` | page base |
-| `--card`, `--popover` (+ foreground) | surfaces |
-| `--primary` (+ foreground), `--secondary`, `--muted`, `--accent` | interactive hierarchy |
-| `--destructive` | errors / destructive actions |
-| `--border`, `--input`, `--ring` | lines and focus |
-| `--chart-1..5` | chart palette |
-| `--sidebar*` | sidebar surface set |
-| `--radius` + derived `--radius-sm..4xl` | corner scale (base 0.625rem) |
-
-**Base color:** neutral (no hue in light mode; dark sidebar-primary uses a blue-violet oklch value).
-
-## 3. Typography & Fonts
-
-- **Sans (default):** Instrument Sans — `--font-sans` (also aliased as `--font-heading`)
-- **Mono:** Geist Mono — `--font-mono`
-- Both loaded via `next/font/google` in `app/layout.tsx` (self-optimized, no external requests at runtime).
-
-## 4. Dark Mode
-
-- `next-themes`, class strategy (`attribute="class"`), `defaultTheme="system"`, `enableSystem`, `disableTransitionOnChange`.
-- Hotkey **`d`** toggles light/dark (except while typing in inputs — see `components/theme-provider.tsx`).
-- `suppressHydrationWarning` on `<html>` (required by next-themes to avoid hydration mismatch).
-
-## 5. UI Conventions
-
-- Utility: `cn()` from `@/lib/utils` (re-exports `cn` package) — use for conditional classes.
-- Buttons get `cursor: pointer` via the base layer in `globals.css`.
-- Dark variant: `@custom-variant dark (&:is(.dark *))` — use `dark:` Tailwind variants.
-- Accessibility: Radix primitives provide keyboard/focus semantics for free — do not break them with custom handlers.
-
-## 6. Component Inventory & Usage Rules (ADR-0005)
-
-`components/ui/` now holds the full pinned-preset set (52 components). Category map:
-
-| Category | Components |
-|---|---|
-| Surface | card, separator, skeleton, aspect-ratio, resizable |
-| Charts | **chart** (Recharts wrapper — Area, Bar, Line, Pie, Radial, Scatter via composition) |
-| Tables | table (primitives) + `@tanstack/react-table` (headless logic — build wrappers per feature; no registry `data-table` exists) |
-| Modals / overlays | dialog, alert-dialog, sheet, drawer, command, popover, tooltip, hover-card, dropdown-menu, context-menu, menubar, navigation-menu |
-| Forms | input, input-group, input-otp, textarea, select, native checkbox/switch/slider/radio-group, calendar (react-day-picker), combobox, **field + item** (this preset's form layout system — replaces the classic `form` component, which is NOT in this registry) |
-| Feedback | alert, badge, spinner, progress, sonner (toast), empty, avatar, kbd |
-| Navigation | tabs, accordion, collapsible, pagination, breadcrumb, sidebar, carousel |
-| Misc | toggle, toggle-group, button |
-
-**Rules:**
-
-- **Charts** — always use `components/ui/chart.tsx` (`ChartContainer`, `ChartTooltipContent`, `ChartLegendContent`); it wires the `--chart-1..5` theme tokens automatically. Never import `recharts` directly in app code. Recharts is SVG-based and composable; if a future feature needs 10k+ data points, re-evaluate (canvas-based alternative) via a new ADR.
-- **Tables** — `table.tsx` for static/presentational tables; for sorting/filtering/pagination compose with `@tanstack/react-table` in a feature-level wrapper, not in `components/ui/`.
-- **Toast** — use `sonner` (`toast()` from `sonner`, `<Toaster />` already mounted in the root layout). Do NOT add the legacy `toast`/`use-toast` pattern.
-- **Icons** — Lucide only (`lucide-react`): import per-icon from the package root (e.g. `import { Search } from "lucide-react"`). Server-component-safe (no `/ssr` sub-entry needed); tree-shakes per import. Do not add another icon library.
-- **Tooltips** — `TooltipProvider` is mounted once in the root layout; use `Tooltip`/`TooltipTrigger`/`TooltipContent` directly.
-- **Scrollbars** — apply the `scrollbar-thin` utility class to scrollable containers (`ScrollArea` remains the preferred component for app-level panels; the utility covers native-scroll cases like page bodies and code blocks). `scrollbar-gutter: stable` is applied globally to prevent layout shift.
-- **Client/server** — most of these components are client components; keep them in client subtrees (interactive leaves), per ARCHITECTURE.md §4.
+- Urutan heading hierarkis (`h1` sekali per halaman, lalu `h2` per section) — jangan melompat level.
+- Kontrol semantik: tombol memakai `<button>`, navigasi memakai `<a>`; pilihan jawaban kuis memakai radio group.
+- Kontras warna mengikuti token tema; indikator fokus terlihat.
+- Pesan error validasi (kuis dan form) terhubung ke kontrol terkait, tidak hanya warna.
