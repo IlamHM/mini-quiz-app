@@ -1,31 +1,66 @@
 # BelajarPas
 
-BelajarPas adalah kuis gaya belajar singkat berbahasa Indonesia untuk siswa SMA dan mahasiswa. Pengguna menjawab 8 pertanyaan, mengisi nama dan email, lalu langsung melihat gaya belajar dominannya — **visual**, **auditori**, atau **kinestetik** — lengkap dengan skor per gaya dan tips belajar yang dipersonalisasi. Proyek ini dibangun sebagai tugas praktik: bagian 3A berupa aplikasi kuisnya, bagian 3B berupa landing page-nya.
+Kuis gaya belajar singkat berbahasa Indonesia untuk siswa SMA dan mahasiswa. Jawab 8 pertanyaan, isi nama dan email, lalu langsung lihat gaya belajar dominanmu — **visual**, **auditori**, atau **kinestetik** — lengkap dengan skor per gaya dan tips belajar yang dipersonalisasi.
 
-<!-- TODO: screenshots — simpan di docs/screenshots/ -->
-<!-- screenshot: landing page (/) -->
-<!-- screenshot: halaman kuis (/quiz) — 8 soal lalu form nama/email -->
-<!-- screenshot: halaman hasil (/result) — gaya dominan, skor, tips -->
+## Tangkapan Layar
 
-## Menjalankan Proyek
+| Landing Page | Kuis | Hasil |
+| :---: | :---: | :---: |
+| <img src="public/screenshots/landing.png" alt="Landing page BelajarPas" width="300"> | <img src="public/screenshots/quiz.png" alt="Halaman kuis 8 soal" width="300"> | <img src="public/screenshots/result.png" alt="Halaman hasil kuis" width="300"> |
+| Hero, masalah, manfaat, cara kerja, contoh soal, CTA. | Satu soal per layar, navigasi nomor 1–8, lalu form nama & email. | Gaya dominan, skor per gaya, tips belajar. |
 
-Semuanya berjalan lokal — datanya disimpan di Firebase Emulator Suite, bukan database produksi.
+## Fitur
+
+- Kuis 8 soal gaya belajar (visual / auditori / kinestetik), satu soal per layar dengan navigasi nomor; progres tersimpan di sessionStorage.
+- Hasil terpersonalisasi: gaya dominan, skor per gaya, dan tips belajar sesuai gaya.
+- Landing page lengkap dengan contoh soal asli dan CTA ke kuis.
+- Mode terang & gelap — toggle di header, default mengikuti preferensi sistem.
+- Hasil tersimpan ke Firestore (Firebase Emulator) dengan Auth anonymous — tanpa akun.
+- Responsif untuk layar kecil, tap target ≥44px, dan dukungan `prefers-reduced-motion`.
+
+## Tech Stack
+
+| Komponen | Teknologi |
+| --- | --- |
+| Framework | Next.js 16 (App Router) + TypeScript + Tailwind CSS 4 |
+| Backend lokal | Firebase Emulator Suite (Firestore + Auth anonymous) |
+| UI | shadcn/ui, lucide-react, Lenis (smooth scroll) |
+| Testing | Vitest (42 unit test) + Playwright (e2e) |
+| Tema | next-themes (light/dark, default system) |
+
+## Menjalankan Secara Lokal
+
+Semuanya berjalan lokal — data disimpan di Firebase Emulator, bukan database produksi.
 
 1. `npm install`
-2. Salin `.env.example` menjadi `.env.local` (nilai demonya langsung bisa dipakai)
-3. Jalankan emulator: `npx firebase emulators:start` (Firestore :8080, Auth :9099, Emulator UI :4000)
+2. Salin `.env.example` menjadi `.env.local` dan isi variabel client Firebase (untuk dev lokal cukup nilai dummy + host emulator):
+   `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`, `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`, plus `NEXT_PUBLIC_FIRESTORE_EMULATOR_HOST=127.0.0.1:8080` dan `NEXT_PUBLIC_FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`.
+3. Jalankan emulator: `npm run emulators` (Firestore :8080, Auth :9099, Emulator UI :4000)
 4. Di terminal lain: `npm run dev`, lalu buka http://localhost:3000
 
-Untuk cek kualitas: `npm test` (42 unit test, Vitest), `npm run typecheck`, dan `npm run lint`.
+Cek kualitas: `npm test` (unit), `npm run test:e2e` (Playwright), `npm run typecheck`, `npm run lint`.
 
-## Stack dan Cara Pengerjaan
+## Struktur Proyek
 
-Aplikasinya dibangun dengan **Next.js 16 (App Router) + TypeScript + Tailwind**, dengan backend **Firebase Emulator Suite** — Firestore untuk menyimpan hasil dan Auth anonymous. Alurnya sederhana: landing page (`/`) mengarah ke kuis (`/quiz`, 8 soal lalu form nama/email di route yang sama), kemudian hasil tampil di `/result` yang dijaga sessionStorage dan dilengkapi tombol untuk mengulang kuis.
+| Path | Isi |
+| --- | --- |
+| `app/page.tsx` | Landing page (hero, masalah, manfaat, cara kerja, contoh soal, CTA) |
+| `app/quiz/page.tsx` | Kuis 8 soal step-based dengan navigasi nomor + form nama/email |
+| `app/result/page.tsx` | Hasil: gaya dominan, skor, tips; dijaga guard sessionStorage |
+| `lib/quiz-content.ts` | Soal, skor, dan tips per gaya belajar |
+| `lib/firebase.ts` | Koneksi Firebase Emulator (Firestore + Auth anonymous) |
+| `components/` | Komponen UI (theme toggle, reveal, dsb.) |
+| `public/screenshots/` | Tangkapan layar aplikasi |
 
-Pengerjaannya memakai workflow AI-assisted: mulai dari dokumen requirements (BA), lanjut ke desain teknis (SA), lalu implementasi per fitur dengan commit atomik, dan ditutup QA berbasis checklist plus verifikasi e2e semi-otomatis dengan **Playwright**. Total waktu pengerjaan sekitar **4–8 jam**, terbagi kasar antara planning/requirements, aplikasi kuis (3A), landing page (3B), dan testing serta perbaikan bug di akhir.
+## Catatan Pengembangan
 
-## Refleksi
+- **Waktu:** total ±4–8 jam — kasarnya terbagi antara perencanaan, aplikasi kuis, landing page, dan testing/perbaikan bug di akhir.
+- **Workflow:** AI-assisted — mulai dari dokumen requirements, desain teknis, implementasi per fitur dengan commit atomik, lalu QA berbasis checklist plus verifikasi e2e semi-otomatis dengan Playwright.
+- **Paling mudah:** landing page dari sisi teknis — markup dan styling sederhana. Tantangannya justru di keputusan copy dan desain (headline, urutan section, CTA) yang butuh pertimbangan lebih lama dari menulis kodenya.
+- **Paling sulit:** aplikasi kuis — state multi-langkah di `/quiz` (navigasi per-soal → form) plus integrasi emulator menyimpan bug halus yang hanya muncul di browser: env Firebase tidak ter-inline ke bundle client, dan host emulator tidak terbaca sehingga hasil gagal tersimpan. Keduanya lolos dari unit test dan baru ketahuan saat QA e2e dengan Playwright.
 
-Bagian yang paling mudah ternyata justru landing page (3B) dari sisi teknis — markup dan styling-nya sederhana. Tapi justru di situ tantangannya bergeser: keputusan copy dan desain (headline, urutan section, CTA) butuh pertimbangan lebih lama dari menulis kodenya. Sebaliknya, aplikasi kuis (3A) adalah bagian tersulit. State machine dua langkah di `/quiz` (soal → form) plus integrasi emulator menyimpan bug halus yang hanya muncul di browser: env Firebase tidak ter-inline ke bundle client, dan host emulator tidak terbaca sehingga submissions gagal tersimpan. Keduanya lolos dari unit test dan baru ketahuan saat QA dengan Playwright — pelajaran bagus soal batas antara test lokal dan perilaku nyata di browser.
+## Keterbatasan
 
-Yang belum selesai, jujur saja: visual check di device nyata dengan lebar ≤480px belum dilakukan, pengujian cross-browser masih terbatas di Chromium, dan push ke remote masih menunggu link GitHub. Sisanya, aplikasi sudah jalan utuh secara lokal.
+- Data hasil hanya tersimpan di Firebase Emulator lokal (belum ke database produksi). `firestore.rules` untuk koleksi `submissions` bersifat allow-all — **khusus dev/emulator, jangan dipakai di produksi** sebelum diganti dengan rules yang proper.
+- Visual check di perangkat nyata dengan lebar ≤480px belum dilakukan.
+- Pengujian lintas browser baru di Chromium.
